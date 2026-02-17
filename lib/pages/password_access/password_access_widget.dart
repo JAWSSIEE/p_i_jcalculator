@@ -270,7 +270,7 @@ class _PasswordAccessWidgetState extends State<PasswordAccessWidget> {
                         controller: _model.textController2,
                         focusNode: _model.textFieldFocusNode2,
                         autofocus: true,
-                        obscureText: false,
+                        obscureText: true,
                         decoration: InputDecoration(
                           labelText: 'Text here',
                           labelStyle:
@@ -374,11 +374,20 @@ class _PasswordAccessWidgetState extends State<PasswordAccessWidget> {
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  FFAppState().isPassword =
+                  final input =
                       '${_model.textController1.text}${_model.textController2.text}';
-                  safeSetState(() {});
-
-                  context.pushNamed(ActuarialWidget.routeName);
+                  if (input == 'iLoveD8taPr0tec\$&') {
+                    FFAppState().isAuthenticated = true;
+                    safeSetState(() {});
+                    context.pushNamed(ActuarialWidget.routeName);
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Invalid credentials'),
+                        backgroundColor: FlutterFlowTheme.of(context).error,
+                      ),
+                    );
+                  }
                 },
                 text: 'Submit',
                 options: FFButtonOptions(

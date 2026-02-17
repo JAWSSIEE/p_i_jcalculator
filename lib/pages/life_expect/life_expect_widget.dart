@@ -379,14 +379,18 @@ class _LifeExpectWidgetState extends State<LifeExpectWidget> {
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  _model.computeLife = valueOrDefault<String>(
-                    functions
-                        .lifeExpectancy(
-                            double.parse(_model.textController1.text),
-                            double.parse(_model.textController2.text))
-                        .toString(),
-                    '0',
-                  );
+                  try {
+                    _model.computeLife = valueOrDefault<String>(
+                      functions
+                          .lifeExpectancy(
+                              double.parse(_model.textController1.text),
+                              double.parse(_model.textController2.text))
+                          .toString(),
+                      '0',
+                    );
+                  } catch (e) {
+                    _model.computeLife = 'Invalid input';
+                  }
                   safeSetState(() {});
                 },
                 text: 'Compute',

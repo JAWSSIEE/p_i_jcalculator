@@ -385,11 +385,15 @@ class _DiscountAmountWidgetState extends State<DiscountAmountWidget> {
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  _model.computeDA = functions
-                      .computeDiscountAmount(
-                          double.parse(_model.dARLETextController.text),
-                          double.parse(_model.dAMTextController.text))
-                      .toString();
+                  try {
+                    _model.computeDA = functions
+                        .computeDiscountAmount(
+                            double.parse(_model.dARLETextController.text),
+                            double.parse(_model.dAMTextController.text))
+                        .toString();
+                  } catch (e) {
+                    _model.computeDA = 'Invalid input';
+                  }
                   safeSetState(() {});
                 },
                 text: 'Compute ',

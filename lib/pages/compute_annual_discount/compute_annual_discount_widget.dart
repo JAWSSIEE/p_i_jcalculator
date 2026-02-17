@@ -415,14 +415,18 @@ class _ComputeAnnualDiscountWidgetState
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  _model.valueAnswer = functions
-                      .calculateRate(
-                          double.parse(_model.textController1.text),
-                          0.0,
-                          int.parse(_model.textController2.text),
-                          1.0,
-                          false)
-                      .toString();
+                  try {
+                    _model.valueAnswer = functions
+                        .calculateRate(
+                            double.parse(_model.textController1.text),
+                            0.0,
+                            int.parse(_model.textController2.text),
+                            1.0,
+                            false)
+                        .toString();
+                  } catch (e) {
+                    _model.valueAnswer = 'Invalid input';
+                  }
                   safeSetState(() {});
                 },
                 text: 'Compute',

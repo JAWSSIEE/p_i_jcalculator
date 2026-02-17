@@ -437,15 +437,19 @@ class _ArithmeticMultiplierWidgetState
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  _model.computeMultiplier = valueOrDefault<String>(
-                    functions
-                        .computeMultiplier(
-                            double.parse(_model.remYearsTextController.text),
-                            double.parse(_model.discRateTextController.text),
-                            _model.checkingPayment)
-                        .toString(),
-                    '0',
-                  );
+                  try {
+                    _model.computeMultiplier = valueOrDefault<String>(
+                      functions
+                          .computeMultiplier(
+                              double.parse(_model.remYearsTextController.text),
+                              double.parse(_model.discRateTextController.text),
+                              _model.checkingPayment)
+                          .toString(),
+                      '0',
+                    );
+                  } catch (e) {
+                    _model.computeMultiplier = 'Invalid input';
+                  }
                   safeSetState(() {});
                 },
                 text: 'Compute',

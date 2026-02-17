@@ -25,4 +25,10 @@ class FFAppState extends ChangeNotifier {
   set isPassword(String value) {
     _isPassword = value;
   }
+
+  bool _isAuthenticated = false;
+  bool get isAuthenticated => _isAuthenticated;
+  set isAuthenticated(bool value) {
+    _isAuthenticated = value;
+  }
 }

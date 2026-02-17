@@ -29,12 +29,9 @@ class _ActuarialWidgetState extends State<ActuarialWidget> {
     super.initState();
     _model = createModel(context, () => ActuarialModel());
 
-    // On page load action.
+    // On page load action - route guard.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (FFAppState().isPassword == 'iLoveD8taPr0tec\$&') {
-        FFAppState().isPassword = '0';
-        safeSetState(() {});
-      } else {
+      if (!FFAppState().isAuthenticated) {
         context.safePop();
       }
     });

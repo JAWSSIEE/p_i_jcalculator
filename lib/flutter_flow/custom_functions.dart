@@ -16,12 +16,16 @@ double calculateRate(
   double payment,
   bool isEndofPeriod,
 ) {
+  if (periods <= 1) {
+    throw Exception("Periods must be greater than 1");
+  }
   // calculate rate function
   double rate = 0.0;
   double guess = 0.1;
   double tolerance = 0.0001;
   int maxIterations = 1000;
   int iteration = 0;
+  bool converged = false;
   presentValue = presentValue - 1;
   periods = periods - 1;
 
@@ -38,6 +42,7 @@ double calculateRate(
     double difference = presentValueGuess - presentValue;
     if (difference.abs() < tolerance) {
       rate = guess;
+      converged = true;
       break;
     }
     double derivative = 0.0;
@@ -49,8 +54,14 @@ double calculateRate(
       derivative += (-i * paymentValue) / math.pow(1 + guess, i + 1);
     }
     derivative += (-periods * futureValue) / math.pow(1 + guess, periods + 1);
+    if (derivative == 0) {
+      throw Exception("Calculation failed: zero derivative");
+    }
     guess -= difference / derivative;
     iteration++;
+  }
+  if (!converged) {
+    throw Exception("Calculation did not converge");
   }
   return rate * 100;
 }
@@ -20646,8 +20657,8 @@ double retrieveActuarial(
   ];
   //startAge = 1;
   //endAge = 2;
-  if (startAge >= endAge) {
-    throw ErrorHint("Input Correct Value");
+  if (startAge < 0 || startAge > 99 || endAge < 0 || startAge >= endAge) {
+    throw Exception("Input Correct Value");
   } else if (startAge < endAge && gender == true && endAge <= 99)
     return actuarialTableM[startAge][endAge - 1];
   else if (startAge < endAge && gender == false && endAge <= 99)
@@ -20665,8 +20676,8 @@ double computeMultiplier(
   double discR,
   bool paymentNow,
 ) {
-  if (periodM == 0 || discR == 0) {
-    throw ErrorHint("Input Correct Value");
+  if (periodM <= 0 || discR <= 0) {
+    throw Exception("Input Correct Value");
   } else {
     if (paymentNow == false) {
       double i = discR / 100;
@@ -20686,8 +20697,8 @@ double computeDiscountAmount(
   double rNo,
   double mNo,
 ) {
-  if (rNo <= 0 || mNo > rNo) {
-    throw ErrorHint("Input Correct Value");
+  if (rNo <= 0 || mNo < 0 || mNo >= rNo) {
+    throw Exception("Input Correct Value");
   } else {
     double cDA = ((rNo - mNo) / rNo) * 100;
     return cDA;
@@ -20698,8 +20709,8 @@ double lifeExpectancy(
   double mVal,
   double discAM,
 ) {
-  if (mVal <= 0 || discAM <= 0) {
-    throw ErrorHint("Input Correct Value");
+  if (mVal <= 0 || discAM <= 0 || discAM >= 100) {
+    throw Exception("Input Correct Value");
   } else {
     double rLEXP = (100 * mVal) / (100 - discAM);
 

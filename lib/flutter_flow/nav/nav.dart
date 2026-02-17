@@ -48,7 +48,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ActuarialWidget.routeName,
           path: ActuarialWidget.routePath,
-          builder: (context, params) => ActuarialWidget(),
+          builder: (context, params) =>
+              FFAppState().isAuthenticated ? ActuarialWidget() : HomePageWidget(),
         ),
         FFRoute(
           name: ArithmeticMultiplierWidget.routeName,
